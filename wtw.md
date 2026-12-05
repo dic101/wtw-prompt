@@ -131,7 +131,7 @@ created), `assignee` is that person, e.g. `👤 Dave`.
 
 ## Filing
 
-File it with: `curl -X POST http://100.101.43.126:3333/cards -H 'Content-Type: application/json' -d '<json>'`
+File it with: `curl -X POST http://mac-mini:3333/cards -H 'Content-Type: application/json' -d '<json>'`
 The response is `{"card": "WTW-<n>"}` — report the card number back to Dave and stop.
 
 Rules:
@@ -140,10 +140,12 @@ Rules:
 
 ## Reading and editing (API surface)
 
-Base URL: `http://100.101.43.126:3333`.
+Base URL: `http://mac-mini:3333` (MagicDNS name; resolves on the tailnet).
+The Mini's tailnet IP is deliberately not in this public file — if
+`mac-mini` does not resolve on your host, ask Dave for the address.
 
 - `GET /api/cards` → `{"status": "ok", "cards": [...]}` (the whole board, 500+ cards).
-  Find one: `curl -s http://100.101.43.126:3333/api/cards | jq '.cards[] | select(.ticketId == "WTW-123")'`.
+  Find one: `curl -s http://mac-mini:3333/api/cards | jq '.cards[] | select(.ticketId == "WTW-123")'`.
 - `POST /cards` is the filing route (see Filing). It always creates in `inbox`, assigns
   the next `WTW-n`, ignores `column`, `completedAt`, and `rev`, and returns
   `{"card": "WTW-<n>", "number": <n>}`.
